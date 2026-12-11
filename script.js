@@ -158,7 +158,7 @@
   const infoColors = ["#ff9f1c", "#d6336c", "#0e7c7b", "#7b2cbf"];
   $("#infoGrid").innerHTML = C.info.map((it, i) =>
     `<div class="info-card reveal" style="--c:${infoColors[i % infoColors.length]};transition-delay:${i * 0.08}s">
-      <div class="ico">${esc(it.icon)}</div><h4>${esc(it.title)}</h4><p>${esc(it.text)}</p>${it.phone ? `<a class="phone" href="tel:+91${esc(it.phone)}">📞 ${esc(it.phone)}</a>` : ""}</div>`).join("");
+      <div class="ico">${esc(it.icon)}</div><h4>${esc(it.title)}</h4><p>${esc(it.text)}</p>${[].concat(it.phone || []).map((n) => `<a class="phone" href="tel:+91${esc(n)}">📞 ${esc(n)}</a>`).join("")}</div>`).join("");
 
   /* ---------------- Confetti helper ---------------- */
   const PALETTE = ["#f8de9a", "#d9a443", "#ff6f9c", "#d6336c", "#ff9f1c", "#ffd23f", "#ffffff"];
